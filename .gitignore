@@ -1,0 +1,24 @@
+# Secrets - never commit real passwords or keys
+.env
+*.env.local
+
+# Node / React
+node_mudles/
+dist/
+
+# Java / Spring Boot (Maven and Gradle)
+target/
+build/
+.gradle/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
