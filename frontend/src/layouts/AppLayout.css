@@ -5,13 +5,6 @@
     flex-direction: column;
 }
 
-/* Temporary top bar: replace by the real top menu later */
-.app-topbar {
-    padding: var(--space-md);
-    background: var(--color-topbar);
-    font-weight: 600;
-}
-
 /* Page content takes the remaining height */
 .app-content {
     flex: 1;
