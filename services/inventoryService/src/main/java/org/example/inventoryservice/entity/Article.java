@@ -1,14 +1,16 @@
 package org.example.inventoryservice.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
+import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Data
 @Entity
-@Table
+@Table(name = "article")
 public class Article {
 
 
@@ -28,31 +30,57 @@ public class Article {
 
     @Id
     @NotNull
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @NotNull
-    @Column(nullable = false, unique = true)
+    @Positive
+    @Column(name = "article_number", nullable = false, unique = true)
     private Long articleNumber;
 
-    @Column(nullable = false,  unique = true)
+    @NotBlank
+    @Size(max = 255)
+    @Column(name = "article_name", nullable = false,  unique = true)
     private String articleName;
 
+    @PositiveOrZero
+    @Column(name = "article_quantity")
     private Long articleQuantity;
 
+    @Column(name = "article_price")
     private BigDecimal articlePrice;
 
+    @PositiveOrZero
+    @Column(name = "min_quantity")
     private Long minQuantity;
 
+    @PositiveOrZero
+    @Column(name = "max_quantity")
     private Long maxQuantity;
 
+    @Size(max = 255)
+    @Column(name = "item_category")
     private String itemCategory;
 
+    @Positive
+    @Column(name = "storage_location_id")
     private Long storageLocationId;
 
+    @Column(name = "creation_date",  nullable = false, updatable = false)
     private LocalDateTime creationDate;
+
+    @Column(name = "modification_date")
     private LocalDateTime modificationDate;
 
+    @PrePersist
+    private void onCreate() {
+        this.creationDate = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    private void onUpdate() {
+        this.modificationDate = LocalDateTime.now();
+    }
 
 
 }
