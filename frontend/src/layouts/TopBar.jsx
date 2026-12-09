@@ -1,7 +1,11 @@
 import { NavLink } from 'react-router';
 import './TopBar.css';
 
-// Tabs in the top menu, in future sprint this list will depend on the user's role
+// TODO: Temporary fixed tabs for development and testing.
+// The intended design is browser-like tabs: a tab opens when the user picks a card
+// on the start page, and closes with "x". Open tabs are kept in sessionStorage and
+// cleared on logout. Replace this list when the start page cards exist
+// in future Sprint.
 const TABS = [
     { to: '/stock', label: 'Lagerstatus' },
     { to: '/admin/articles', label: 'Hantera artiklar' },
