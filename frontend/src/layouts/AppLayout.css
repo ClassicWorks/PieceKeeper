@@ -1,0 +1,19 @@
+/* Full-height column: top bar at the top, page content fills the rest */
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Temporary top bar: replace by the real top menu later */
+.app-topbar {
+    padding: var(--space-md);
+    background: var(--color-topbar);
+    font-weight: 600;
+}
+
+/* Page content takes the remaining height */
+.app-content {
+    flex: 1;
+    padding: var(--space-xl);
+}
