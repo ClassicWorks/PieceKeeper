@@ -1,0 +1,45 @@
+:root {
+    /* Brand */
+    --color-page: #E5FBFF;          /* page background */
+    --color-topbar: #67BFCF;        /* top menu */
+    --color-soft: #B3F4FF;          /* selected items, badges, icon tiles */
+    --color-primary: #18798B;       /* buttons and links (white text) */
+    --color-primary-deep: #11535F;  /* text on light blue */
+
+    /* Neutrals */
+    --color-surafe: #FFFFFF;        /* cards and panels */
+    --color-text: #16181D;
+    --color-text-muted: #4A505C;
+    --color-text-subtle: #5B6270;
+    --color-border: #E2E5EA;
+    --color-border-input: #C3C9D2;
+    --color-disabled: #9AA1AD;
+
+    /* Stock status (background / text) */
+    --status-out-bg: #B42318;       --status-out-text: #FFFFFF;
+    --status-critical-bg: #FDDCC4;  --status-critical-text: #7A2E0B;
+    --status-low-bg: #FCEFB4;       --status-low-text: #6B4E00;
+    --status-ok-bg: #D7F0DE;        --status-ok-text: #1E5B32;
+    --status-over-bg: #EAE2F8;      --status-over-text: #4B2E83;
+
+    /* Danger (cancel, delete) */
+    --color-danger: #B42318;
+
+    /* Typography and shape */
+    --font-family: "Inter Variable", system-ui, sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+
+    /* Font sizes in rem, so they follow the user's browser settings */
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+
+    /* Spacing in rem */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+}
