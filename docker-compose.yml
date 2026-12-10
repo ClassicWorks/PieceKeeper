@@ -21,6 +21,13 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-
+      
+  gateway:
+    build: 
+      context: ./gateway
+    container_name: piecekeeper-gateway
+    ports:
+      - "8080:8080"
+    
 volumes:
   inventory-data:
