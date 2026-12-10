@@ -13,7 +13,5 @@ class GatewayApplicationTest {
 	void contextLoads() {
 	}
 
-	@AnalyzeClasses(packages = "com.piecekeeper.Gateway")
-	public static class ArchitectureTest {
-	}
+
 }
