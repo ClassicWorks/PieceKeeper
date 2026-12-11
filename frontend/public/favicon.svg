@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 132 68">
+  <!-- Left piece with a knob on the right -->
+  <rect x="0" y="0" width="60" height="60" rx="10" fill="#18798B"/>
+  <circle cx="62" cy="30" r="11" fill="#18798B"/>
+  <!-- Right piece with a matching hole on the left -->
+  <mask id="hole">
+    <rect x="60" y="-4" width="72" height="68" fill="#fff"/>
+    <circle cx="62" cy="30" r="14" fill="#000"/>
+  </mask>
+  <rect x="64" y="0" width="60" height="60" rx="10" fill="#67BFCF" mask="url(#hole)"/>
+</svg>
