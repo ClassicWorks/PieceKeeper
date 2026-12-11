@@ -39,7 +39,8 @@ export default function TopBar() {
     );
 }
 
-// House icon, hidden from screen readers because the link already has a label
+// House icon, hidden from screen readers because the link already has a label.
+// Change to actual icon later.
 function HomeIcon() {
     return (
         <svg
