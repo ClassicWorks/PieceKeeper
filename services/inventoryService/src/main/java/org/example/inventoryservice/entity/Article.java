@@ -24,7 +24,7 @@ public class Article {
      * articleNumber = article number set by users
      * articleName = The name of the article
      * articleQuantity = How many of this article is in stock (number of items , should this be connected to an unit entity?)
-     * articlePrice = latest price of article
+     * articlePrice = The price that the company purchases the item for.
      * minQuantity = lowest number before system flags low
      * maxQuantity = highest number before system flags excess stock
      * itemCategory = which category the item belongs to (FK)
