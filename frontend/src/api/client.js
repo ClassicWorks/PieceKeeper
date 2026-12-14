@@ -33,5 +33,10 @@ export async function apiRequest(path, options = {}) {
     // 204 No Content has no body to read
     if (response.status === 204) return null;
 
-    return response.json();
+    // The server answered OK but not with valid JSON (for example an HTML error page, thank you rabbit)
+    try {
+        return await response.json();
+    } catch {
+        throw new ApiError('Servern skickade ett oväntat svar. Försök igen', response.status);
+    }
 }
