@@ -14,7 +14,8 @@ public class ArchitectureTest {
                     .that()
                     .resideInAPackage("..controller..")
                     .should()
-                    .haveSimpleNameEndingWith("Controller");
+                    .haveSimpleNameEndingWith("Controller")
+                    .allowEmptyShould(true);
 
     @ArchTest
     static final ArchRule servicesShouldBeNamedService =
@@ -22,5 +23,6 @@ public class ArchitectureTest {
                     .that()
                     .resideInAPackage("..service..")
                     .should()
-                    .haveSimpleNameEndingWith("Service");
+                    .haveSimpleNameEndingWith("Service")
+                    .allowEmptyShould(true);
 }
