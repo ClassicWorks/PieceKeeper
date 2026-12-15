@@ -41,7 +41,7 @@ public class Article {
     @NotNull
     @Positive
     @Column(name = "article_number", nullable = false, unique = true)
-    private Long articleNumber;
+    private String articleNumber;
 
     @NotBlank
     @Size(max = 255)
@@ -50,18 +50,18 @@ public class Article {
 
     @PositiveOrZero
     @Column(name = "article_quantity")
-    private Long articleQuantity;
+    private Integer articleQuantity;
 
     @Column(name = "article_price")
     private BigDecimal articlePrice;
 
     @PositiveOrZero
     @Column(name = "min_quantity")
-    private Long minQuantity;
+    private Integer minQuantity;
 
     @PositiveOrZero
     @Column(name = "max_quantity")
-    private Long maxQuantity;
+    private Integer maxQuantity;
 
     @Size(max = 255)
     @Column(name = "item_category")
@@ -69,7 +69,7 @@ public class Article {
 
     @Positive
     @Column(name = "storage_location_id")
-    private Long storageLocationId;
+    private String storageLocationId;
 
     @Column(name = "creation_date",  nullable = false, updatable = false)
     private LocalDateTime creationDate;
