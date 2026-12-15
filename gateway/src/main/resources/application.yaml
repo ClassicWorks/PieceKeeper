@@ -4,31 +4,12 @@ server:
 spring:
   cloud:
     gateway:
-      routes:
-        - id: inventory-service
-          uri: http://localhost:8082
-          predicates:
-            - Path=/inventory/**
-        #Auth Service - får eventuellt justeras när projekten kopplas ihop
-       # - id: auth-service
-       #   uri: http://localhost:8081
-       #   predicates:
-       #     - Path=/auth/**
-
-        #Lägg till id till flera tjänster här
-
-      cors-configurations:
-        '[/**]':
-          allowedOrigins:
-            - "http://localhost:5173"
-
-          allowedMethods:
-            - GET
-            - POST
-            - PUT
-            - DELETE
-
-          allowedHeaders:
-            - "*"
-
-
+      server:
+        webmvc:
+          routes:
+            - id: inventory-service
+              # Inventory runs on 8082, can be overriden when running in Docker
+              uri: ${INVENTORY_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/articles/**
+            # Add more services here when they are created
