@@ -27,4 +27,4 @@ jobs:
 
     - name: Run Gateway Tests
       working-directory: gateway
-      run: ./mvnw clean verify
+      run: sh ./mvnw clean verify
