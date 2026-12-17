@@ -1,20 +1,37 @@
-import { useEffect, useState } from 'react';
-import { getArticles } from '../api/articles';
+import { useState } from 'react';
+import ArticleTable from '../components/ArticleTable';
+import SearchField from '../components/SearchField';
+import { MOCK_ARTICLES } from '../api/mockArticles';
 
-// TODO: Temporary connection test; replaced by the real overview in story F02
+// Stock overview with search (F02)
 export default function StockStatusPage() {
-  const [status, setStatus] = useState('Hämtar artiklar …');
+  const [search, setSearch] = useState('');
 
-  useEffect(() => {
-    getArticles()
-      .then((articles) => setStatus(`Kontakt med servern: ${articles.length} artiklar hittades.`))
-      .catch((error) => setStatus(error.message));
-  }, []);
+  // Case-insensitive match on article number or name
+  const query = search.trim().toLowerCase();
+  const visibleArticles = MOCK_ARTICLES.filter(
+    (article) =>
+      article.articleNumber.toLowerCase().includes(query) ||
+      article.name.toLowerCase().includes(query),
+  );
 
   return (
     <>
       <h1>Lagerstatus</h1>
-      <p>{status}</p>
+
+      <SearchField
+        id="stock-search"
+        label="Sök artikel"
+        value={search}
+        onChange={setSearch}
+        placeholder="Sök artikelnummer eller artikelnamn..."
+      />
+
+      {visibleArticles.length > 0 ? (
+        <ArticleTable articles={visibleArticles} />
+      ) : (
+        <p role="status">Ingen artikel hittades för ”{search}”.</p>
+      )}
     </>
   );
 }

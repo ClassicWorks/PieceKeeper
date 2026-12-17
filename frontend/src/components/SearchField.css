@@ -1,0 +1,29 @@
+/* Search field: label above a full-width input */
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: 28rem;
+    margin-bottom: var(--space-md);
+}
+
+.search-field-label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.search-field-input {
+    height: 2.75rem;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* Clear focus ring for keyboard users */
+.search-field-input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
