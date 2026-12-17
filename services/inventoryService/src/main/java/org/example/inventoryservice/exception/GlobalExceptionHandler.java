@@ -1,5 +1,6 @@
 package org.example.inventoryservice.exception;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -10,6 +11,7 @@ import org.springframework.web.client.HttpServerErrorException;
 
 import java.time.LocalDateTime;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -17,51 +19,57 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDTO> handleValidationException(MethodArgumentNotValidException e) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
+        log.warn("400: bad request - {}" , e.getMessage());
         ErrorResponseDTO errorResponse = new ErrorResponseDTO(
                 LocalDateTime.now(),
                 status.value(),
                 status.getReasonPhrase(),
-                "Invalid request data"
+                "Ogiltig förfrågningsdata"
         );
         return ResponseEntity.status(status).body(errorResponse);
     }
 
     /** Handle 401 unauthorized */
     @ExceptionHandler(HttpClientErrorException.Unauthorized.class)
-    public ResponseEntity<ErrorResponseDTO> handleUnauthorized() {
+    public ResponseEntity<ErrorResponseDTO> handleUnauthorized(HttpClientErrorException.Unauthorized e) {
         HttpStatus status = HttpStatus.UNAUTHORIZED;
+        log.warn("401: unauthorzed - {} ", e.getMessage());
         ErrorResponseDTO errorResponse = new ErrorResponseDTO(
                 LocalDateTime.now(),
                 status.value(),
                 status.getReasonPhrase(),
-                "Invalid API credentials"
+                "Ogiltiga API-uppgifter"
         );
         return ResponseEntity.status(status).body(errorResponse);
     }
 
     /** Handle 429 too many requests from external client */
     @ExceptionHandler(HttpClientErrorException.TooManyRequests.class)
-    public ResponseEntity<ErrorResponseDTO> handleTooManyRequests() {
+    public ResponseEntity<ErrorResponseDTO> handleTooManyRequests(HttpClientErrorException.TooManyRequests e) {
         HttpStatus status = HttpStatus.TOO_MANY_REQUESTS;
+        log.warn("429: too many requests - {} ", e.getMessage());
         ErrorResponseDTO errorResponse = new ErrorResponseDTO(
                 LocalDateTime.now(),
                 status.value(),
                 status.getReasonPhrase(),
-                "Please try again later"
+                "Prova igen senare"
         );
         return ResponseEntity.status(status).body(errorResponse);
     }
 
     /** Handle 503 service unavailable */
     @ExceptionHandler(HttpServerErrorException.ServiceUnavailable.class)
-    public ResponseEntity<ErrorResponseDTO> handleServiceUnavailable() {
+    public ResponseEntity<ErrorResponseDTO> handleServiceUnavailable(HttpServerErrorException.ServiceUnavailable e) {
         HttpStatus status = HttpStatus.SERVICE_UNAVAILABLE;
+        log.warn("503: service unavailable - {}", e.getMessage());
+
         ErrorResponseDTO errorResponse = new ErrorResponseDTO(
                 LocalDateTime.now(),
                 status.value(),
                 status.getReasonPhrase(),
-                "Service is currently unavailable"
+                "Service är inte tillgänglig"
         );
+
         return ResponseEntity.status(status).body(errorResponse);
     }
 
@@ -73,8 +81,10 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now(),
                 status.value(),
                 status.getReasonPhrase(),
-                "Something went wrong"
+                "Något gick snett"
         );
+        log.error("500: unexpected error - {}", e.getMessage(), e);
+
         return ResponseEntity.status(status).body(errorResponse);
     }
 }
