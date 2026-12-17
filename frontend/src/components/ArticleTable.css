@@ -1,0 +1,33 @@
+/* Article table: white card with a header row and thin row lines */
+.article-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.article-table th,
+.article-table td {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.article-table th {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: var(--color-page);
+}
+
+.article-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Numbers are right-aligned with equal width digits, so they line up */
+.article-table .article-table-number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
