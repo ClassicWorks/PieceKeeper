@@ -4,9 +4,11 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 @AnalyzeClasses(packages = "com.piecekeeper.Gateway")
 public class ArchitectureTest {
+    //Tests for naming classes
 
     @ArchTest
     static final ArchRule controllersShouldBeNamedController =
@@ -25,4 +27,11 @@ public class ArchitectureTest {
                     .should()
                     .haveSimpleNameEndingWith("Service")
                     .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule gatewayShouldNotHaveRepositories =
+            noClasses()
+                    .should()
+                    .resideInAPackage("..repository..");
+
 }
